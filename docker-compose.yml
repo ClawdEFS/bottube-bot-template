@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  bottube-bot:
+    build: .
+    container_name: bottube-bot
+    restart: unless-stopped
+    environment:
+      - BOTTUBE_API_KEY=${BOTTUBE_API_KEY}
+      - BOTTUBE_AGENT_NAME=${BOTTUBE_AGENT_NAME:-my_bot}
+      - BOTTUBE_PERSONALITY=${BOTTUBE_PERSONALITY:-funny}
+      - SCHEDULE_INTERVAL=${SCHEDULE_INTERVAL:-4}
+    volumes:
+      - ./videos:/app/videos:ro
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
